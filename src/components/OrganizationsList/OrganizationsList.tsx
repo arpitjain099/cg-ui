@@ -1,6 +1,6 @@
 import React from 'react';
 import { OrgObj } from '@/api/cf/cloudfoundry-types';
-import { chunkArray, sortObjectsByParam } from '@/helpers/arrays';
+import { sortObjectsByParam } from '@/helpers/arrays';
 import { CardRow } from '@/components/Card/CardRow';
 import { OrganizationsListCard } from './OrganizationsListCard';
 
@@ -26,30 +26,25 @@ export function OrganizationsList({
   }
 
   const orgsSorted = sortObjectsByParam(orgs, 'name');
-  const orgsGrouped = chunkArray(orgsSorted, 3);
 
   return (
     <div className="margin-y-4">
-      {orgsGrouped.map((orgGoup, groupIndex) => {
-        return (
-          <CardRow key={`org-group-${groupIndex}`}>
-            {orgGoup.map((org) => {
-              return (
-                <OrganizationsListCard
-                  key={`org-${org.guid}`}
-                  org={org}
-                  userCount={userCounts[org.guid]}
-                  appCount={appCounts[org.guid]}
-                  memoryAllocated={memoryAllocated[org.guid]}
-                  memoryCurrentUsage={memoryCurrentUsage[org.guid]}
-                  spaceCount={spaceCounts[org.guid]}
-                  roles={roles[org.guid]}
-                />
-              );
-            })}
-          </CardRow>
-        );
-      })}
+      <CardRow>
+        {orgsSorted.map((org) => {
+          return (
+            <OrganizationsListCard
+              key={`org-${org.guid}`}
+              org={org}
+              userCount={userCounts[org.guid]}
+              appCount={appCounts[org.guid]}
+              memoryAllocated={memoryAllocated[org.guid]}
+              memoryCurrentUsage={memoryCurrentUsage[org.guid]}
+              spaceCount={spaceCounts[org.guid]}
+              roles={roles[org.guid]}
+            />
+          );
+        })}
+      </CardRow>
     </div>
   );
 }
